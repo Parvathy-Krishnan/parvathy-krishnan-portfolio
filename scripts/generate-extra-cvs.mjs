@@ -129,7 +129,7 @@ function drawBlock(doc, block, x, y, width) {
   return doc.y + (block.after ?? 0);
 }
 
-function createPdf({ title, subject, keywords }) {
+function createPdf({ title, subject, keywords, compact = false }) {
   const doc = new PDFDocument({
     size: "A4",
     margins: { top: MARGIN, right: MARGIN, bottom: MARGIN, left: MARGIN },
@@ -141,6 +141,7 @@ function createPdf({ title, subject, keywords }) {
       Keywords: keywords,
     },
   });
+  doc.compact = compact;
   doc.ensure = (height) => {
     if (doc.y + height > BOTTOM) doc.addPage();
   };
@@ -148,8 +149,8 @@ function createPdf({ title, subject, keywords }) {
 }
 
 function pdfSection(doc, title, accent = PDF_COLORS.accent) {
-  doc.ensure(64);
-  if (doc.y > MARGIN + 4) doc.moveDown(0.7);
+  doc.ensure(doc.compact ? 56 : 64);
+  if (doc.y > MARGIN + 4) doc.moveDown(doc.compact ? 0.35 : 0.7);
   const y = doc.y;
   doc
     .font("Helvetica-Bold")
@@ -170,14 +171,15 @@ function pdfSection(doc, title, accent = PDF_COLORS.accent) {
 }
 
 function pdfBody(doc, text, options = {}) {
-  const size = options.size ?? 8.6;
+  const size = options.size ?? (doc.compact ? 8.2 : 8.6);
   const font = options.bold ? "Helvetica-Bold" : "Helvetica";
+  const lineGap = options.lineGap ?? (doc.compact ? 1.15 : 1.3);
   const height = doc
     .font(font)
     .fontSize(size)
     .heightOfString(text, {
       width: CONTENT_WIDTH,
-      lineGap: options.lineGap ?? 1.3,
+      lineGap,
     });
   doc.ensure(height + 2);
   doc
@@ -186,20 +188,21 @@ function pdfBody(doc, text, options = {}) {
     .fillColor(options.color ?? PDF_COLORS.ink)
     .text(text, MARGIN, doc.y, {
       width: CONTENT_WIDTH,
-      lineGap: options.lineGap ?? 1.3,
+      lineGap,
     });
   doc.moveDown(options.after ?? 0.18);
 }
 
 function pdfBullet(doc, text, options = {}) {
-  const size = options.size ?? 8.6;
+  const size = options.size ?? (doc.compact ? 8.2 : 8.6);
   const font = options.bold ? "Helvetica-Bold" : "Helvetica";
+  const lineGap = options.lineGap ?? (doc.compact ? 1.15 : 1.3);
   const height = doc
     .font(font)
     .fontSize(size)
     .heightOfString(text, {
       width: CONTENT_WIDTH - 12,
-      lineGap: options.lineGap ?? 1.3,
+      lineGap,
     });
   doc.ensure(height + (options.after ?? 2));
   const y = doc.y;
@@ -207,14 +210,14 @@ function pdfBullet(doc, text, options = {}) {
     .font("Helvetica")
     .fontSize(size)
     .fillColor(options.color ?? PDF_COLORS.ink)
-    .text("•", MARGIN, y, { width: 10, lineGap: options.lineGap ?? 1.3 });
+    .text("•", MARGIN, y, { width: 10, lineGap });
   doc
     .font(font)
     .fontSize(size)
     .fillColor(options.color ?? PDF_COLORS.ink)
     .text(text, MARGIN + 12, y, {
       width: CONTENT_WIDTH - 12,
-      lineGap: options.lineGap ?? 1.3,
+      lineGap,
     });
   doc.y = Math.max(doc.y, y + height) + (options.after ?? 2);
 }
@@ -225,7 +228,7 @@ function pdfTable(doc, rows, options = {}) {
   const gutter = options.gutter ?? GUTTER;
   const rightX = MARGIN + labelWidth + gutter;
   const rightWidth = CONTENT_WIDTH - labelWidth - gutter;
-  const padding = options.padding ?? 4;
+  const padding = options.padding ?? (doc.compact ? 2.2 : 4);
 
   rows.forEach((row) => {
     const height =
@@ -342,7 +345,7 @@ function jobBlocks(job, options = {}) {
     { text: job.title, bold: true, size: options.titleSize ?? 9.6, after: 1 },
     {
       text: `${job.org} · ${job.location}`,
-      size: 8.4,
+      size: options.metaSize ?? 8.4,
       color: PDF_COLORS.muted,
       after: job.intro ? 2 : 4,
     },
@@ -351,7 +354,7 @@ function jobBlocks(job, options = {}) {
     blocks.push({
       text: job.intro,
       italics: true,
-      size: 8.0,
+      size: options.introSize ?? 8.0,
       color: PDF_COLORS.muted,
       after: 4,
     });
@@ -360,7 +363,7 @@ function jobBlocks(job, options = {}) {
     blocks.push({
       text: bullet,
       bullet: true,
-      size: 8.4,
+      size: options.bulletSize ?? 8.4,
       after: index === job.bullets.length - 1 ? 0 : 2.4,
     });
   });
@@ -377,7 +380,7 @@ function educationBlocks(entry, options = {}) {
     },
     {
       text: entry.note ? `${entry.institution} · ${entry.note}` : entry.institution,
-      size: 8.4,
+      size: options.institutionSize ?? 8.4,
       color: PDF_COLORS.muted,
     },
   ];
@@ -412,6 +415,7 @@ function writeLebenslaufPdf(cvData, outFile) {
       subject: cvData.docDescription,
       keywords:
         "Lebenslauf, Lead SDET, Testautomatisierung, Qualitätsengineering, Selenium, TestCafe",
+      compact: true,
     });
     const output = fs.createWriteStream(outFile);
     doc.pipe(output);
@@ -437,7 +441,7 @@ function writeLebenslaufPdf(cvData, outFile) {
       doc,
       personalRows(cvData, LEBENSLAUF_LABELS).map(([label, value]) => ({
         label,
-        blocks: [{ text: value, size: 9 }],
+        blocks: [{ text: value, size: 8.8 }],
       })),
       { divider: true }
     );
@@ -453,7 +457,12 @@ function writeLebenslaufPdf(cvData, outFile) {
       doc,
       cvData.experience.map((job) => ({
         label: job.dates,
-        blocks: jobBlocks(job),
+        blocks: jobBlocks(job, {
+          titleSize: 9.2,
+          metaSize: 8.1,
+          introSize: 7.8,
+          bulletSize: 8.1,
+        }),
       })),
       { divider: true }
     );
@@ -463,7 +472,10 @@ function writeLebenslaufPdf(cvData, outFile) {
       doc,
       cvData.education.map((entry) => ({
         label: entry.dates,
-        blocks: educationBlocks(entry),
+        blocks: educationBlocks(entry, {
+          degreeSize: 9.0,
+          institutionSize: 8.1,
+        }),
       })),
       { divider: true }
     );
@@ -478,7 +490,7 @@ function writeLebenslaufPdf(cvData, outFile) {
             text: isMotherTongue(language)
               ? "Muttersprache"
               : `${language.level} - ${language.note}`,
-            size: 9,
+            size: 8.6,
           },
         ],
       })),
@@ -490,7 +502,7 @@ function writeLebenslaufPdf(cvData, outFile) {
       doc,
       cvData.digitalSkills.map((skill) => ({
         label: skill.label,
-        blocks: [{ text: skill.value, size: 8.8 }],
+        blocks: [{ text: skill.value, size: 8.3 }],
       })),
       { labelWidth: 116 }
     );
@@ -536,6 +548,7 @@ function writeEuropassPdf(cvData, outFile) {
       subject: "Europass curriculum vitae - Parvathy Krishnan",
       keywords:
         "Europass, curriculum vitae, Lead SDET, test automation, quality engineering",
+      compact: true,
     });
     const output = fs.createWriteStream(outFile);
     doc.pipe(output);
@@ -660,11 +673,21 @@ function writeEuropassPdf(cvData, outFile) {
     pdfSection(doc, "Additional information", PDF_COLORS.europass);
     pdfTable(
       doc,
-      cvData.additional.map((item) => ({
-        label: "Note",
-        blocks: [{ text: item, size: 8.8, bullet: true }],
-      })),
-      { labelWidth: 96, labelColor: PDF_COLORS.europass }
+      [
+        ...cvData.additional.map((item) => ({
+          label: "Note",
+          blocks: [{ text: item, size: 8.8, bullet: true }],
+        })),
+        ...(cvData.certification
+          ? [
+              {
+                label: "Certification",
+                blocks: [{ text: cvData.certification, size: 8.8 }],
+              },
+            ]
+          : []),
+      ],
+      { labelWidth: 96, labelColor: PDF_COLORS.europass, padding: 3 }
     );
 
     pdfFooter(doc, "Parvathy Krishnan - Europass CV", "Page", "of");
@@ -708,7 +731,7 @@ const cellBorders = {
 
 function docxSectionHeading(text, accent) {
   return new Paragraph({
-    spacing: { before: 280, after: 110 },
+    spacing: { before: 200, after: 80 },
     border: {
       bottom: {
         color: DOCX_COLORS.rule,
@@ -731,7 +754,7 @@ function docxSectionHeading(text, accent) {
 
 function docxBodyParagraph(text, options = {}) {
   return new Paragraph({
-    spacing: { after: options.after ?? 70 },
+    spacing: { after: options.after ?? 55 },
     children: [
       new TextRun({
         text,
@@ -746,7 +769,7 @@ function docxBodyParagraph(text, options = {}) {
 function docxBulletParagraph(text, options = {}) {
   return new Paragraph({
     bullet: { level: 0 },
-    spacing: { after: options.after ?? 35 },
+    spacing: { after: options.after ?? 28 },
     children: [
       new TextRun({
         text,
@@ -762,7 +785,7 @@ function docxBlocks(blocks) {
     (block) =>
       new Paragraph({
         ...(block.bullet ? { bullet: { level: 0 } } : {}),
-        spacing: { after: block.after === 0 ? 0 : block.after ?? 60 },
+        spacing: { after: block.after === 0 ? 0 : block.after ?? 45 },
         children: [
           new TextRun({
             text: block.text,
@@ -791,7 +814,7 @@ function docxTable(rows, options = {}) {
               width: { size: labelWidth, type: WidthType.DXA },
               borders: options.divider ? cellBorders : noBorders,
               verticalAlign: VerticalAlign.TOP,
-              margins: { top: 70, bottom: 70, left: 0, right: 140 },
+              margins: { top: 40, bottom: 40, left: 0, right: 140 },
               children: [
                 new Paragraph({
                   spacing: { after: 0 },
@@ -813,7 +836,7 @@ function docxTable(rows, options = {}) {
               },
               borders: options.divider ? cellBorders : noBorders,
               verticalAlign: VerticalAlign.TOP,
-              margins: { top: 70, bottom: 70, left: 0, right: 0 },
+              margins: { top: 40, bottom: 40, left: 0, right: 0 },
               children: docxBlocks(row.blocks),
             }),
           ],
@@ -824,12 +847,12 @@ function docxTable(rows, options = {}) {
 
 function docxJobBlocks(job) {
   const blocks = [
-    { text: job.title, bold: true, size: 21, after: 20 },
+    { text: job.title, bold: true, size: 21, after: 15 },
     {
       text: `${job.org} · ${job.location}`,
       size: 18,
       color: DOCX_COLORS.muted,
-      after: job.intro ? 40 : 70,
+      after: job.intro ? 30 : 55,
     },
   ];
   if (job.intro) {
@@ -838,7 +861,7 @@ function docxJobBlocks(job) {
       italics: true,
       size: 17,
       color: DOCX_COLORS.muted,
-      after: 60,
+      after: 45,
     });
   }
   job.bullets.forEach((bullet, index) => {
@@ -846,7 +869,7 @@ function docxJobBlocks(job) {
       text: bullet,
       bullet: true,
       size: 18,
-      after: index === job.bullets.length - 1 ? 0 : 40,
+      after: index === job.bullets.length - 1 ? 0 : 30,
     });
   });
   return blocks;
@@ -889,7 +912,7 @@ function docxBase(cvData, children, footerText, pageLabel = "Seite", ofLabel = "
       default: {
         document: {
           run: { font: "Calibri", size: 20, color: DOCX_COLORS.ink },
-          paragraph: { spacing: { line: 260 } },
+          paragraph: { spacing: { line: 235 } },
         },
       },
     },
@@ -1198,10 +1221,20 @@ function buildEuropassDocx(cvData) {
 
       docxSectionHeading("Additional information", DOCX_COLORS.europass),
       docxTable(
-        cvData.additional.map((item) => ({
-          label: "Note",
-          blocks: [{ text: item, size: 18, bullet: true }],
-        })),
+        [
+          ...cvData.additional.map((item) => ({
+            label: "Note",
+            blocks: [{ text: item, size: 18, bullet: true }],
+          })),
+          ...(cvData.certification
+            ? [
+                {
+                  label: "Certification",
+                  blocks: [{ text: cvData.certification, size: 18 }],
+                },
+              ]
+            : []),
+        ],
         { labelWidth: 1650, labelColor: DOCX_COLORS.europass }
       ),
     ],

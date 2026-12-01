@@ -27,7 +27,7 @@ const COLORS = {
 
 const sectionHeading = (text) =>
   new Paragraph({
-    spacing: { before: 260, after: 110 },
+    spacing: { before: 190, after: 80 },
     border: {
       bottom: {
         color: COLORS.rule,
@@ -49,14 +49,14 @@ const sectionHeading = (text) =>
 
 const body = (text, options = {}) =>
   new Paragraph({
-    spacing: { after: 80 },
+    spacing: { after: 40 },
     children: [new TextRun({ text, size: 20, color: COLORS.ink, ...options })],
   });
 
 const bullet = (text) =>
   new Paragraph({
     bullet: { level: 0 },
-    spacing: { after: 45 },
+    spacing: { after: 30 },
     children: [new TextRun({ text, size: 20, color: COLORS.ink })],
   });
 
@@ -69,7 +69,7 @@ function buildDocument(cv) {
       default: {
         document: {
           run: { font: "Calibri", size: 20, color: COLORS.ink },
-          paragraph: { spacing: { line: 260 } },
+          paragraph: { spacing: { line: 235 } },
         },
       },
     },
@@ -180,7 +180,7 @@ function buildDocument(cv) {
               tabStops: [
                 { type: TabStopType.RIGHT, position: CONTENT_WIDTH },
               ],
-              spacing: { before: 170, after: 15 },
+              spacing: { before: 120, after: 10 },
               children: [
                 new TextRun({
                   text: job.title,
@@ -196,7 +196,7 @@ function buildDocument(cv) {
               ],
             }),
             new Paragraph({
-              spacing: { after: 45 },
+              spacing: { after: 30 },
               children: [
                 new TextRun({
                   text: job.org,
@@ -214,7 +214,7 @@ function buildDocument(cv) {
             ...(job.intro
               ? [
                   new Paragraph({
-                    spacing: { after: 70 },
+                    spacing: { after: 50 },
                     children: [
                       new TextRun({
                         text: job.intro,
@@ -233,7 +233,7 @@ function buildDocument(cv) {
           ...cv.education.flatMap((entry) => [
             new Paragraph({
               tabStops: [{ type: TabStopType.RIGHT, position: CONTENT_WIDTH }],
-              spacing: { before: 120, after: 15 },
+              spacing: { before: 90, after: 10 },
               children: [
                 new TextRun({
                   text: entry.degree,
@@ -248,7 +248,7 @@ function buildDocument(cv) {
               ],
             }),
             new Paragraph({
-              spacing: { after: 60 },
+              spacing: { after: 45 },
               children: [
                 new TextRun({
                   text: entry.note
@@ -265,7 +265,7 @@ function buildDocument(cv) {
           ...cv.languages.map(
             (language) =>
               new Paragraph({
-                spacing: { after: 45 },
+                spacing: { after: 35 },
                 children: [
                   new TextRun({
                     text: language.name,
@@ -291,7 +291,7 @@ function buildDocument(cv) {
           ...cv.digitalSkills.map(
             (skill) =>
               new Paragraph({
-                spacing: { after: 55 },
+                spacing: { after: 40 },
                 children: [
                   new TextRun({
                     text: `${skill.label}: `,
@@ -311,7 +311,7 @@ function buildDocument(cv) {
           ...cv.awards.map(
             (award) =>
               new Paragraph({
-                spacing: { after: 55 },
+                spacing: { after: 40 },
                 children: [
                   new TextRun({
                     text: `${award.title}: `,

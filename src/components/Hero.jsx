@@ -23,7 +23,7 @@ export default function Hero() {
           <p className="hero-certification">
             <BadgeCheck size={17} strokeWidth={2} aria-hidden="true" />
             <span>
-              <strong>ISTQB®</strong> Certified Tester · Foundation Level
+              <strong>ISTQB®</strong> Certified Tester
             </span>
           </p>
 
@@ -33,10 +33,10 @@ export default function Hero() {
 
           <p className="hero-lede">
             Thirteen years in software quality engineering, leading test
-            automation and release confidence for video, commerce, CRM and
-            healthcare products. I work across web, mobile, API, performance,
-            security and accessibility — with hands-on client delivery in
-            Singapore.
+            automation and a team of seven engineers for video, commerce, CRM
+            and healthcare products. I work across web, mobile, API,
+            performance, security and accessibility — with hands-on client
+            delivery in Singapore.
           </p>
 
           <div className="hero-actions">

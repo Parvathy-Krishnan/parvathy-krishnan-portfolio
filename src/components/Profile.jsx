@@ -21,25 +21,28 @@ export default function Profile() {
             <p>
               I have spent thirteen years in software quality engineering, from
               functional and regression testing through to leading automation
-              for a video platform, player development kit and commerce payment
-              gateway at Comcast. Along the way I have tested knowledge
-              management, course tracking, operator qualification, CRM and
-              healthcare systems &mdash; and worked on client location in
-              Singapore.
+              and a team of seven engineers for a video platform, player
+              development kit and commerce payment gateway at Comcast. Along the
+              way I have tested knowledge management, course tracking, operator
+              qualification, CRM and healthcare systems &mdash; and worked on
+              client location in Singapore.
             </p>
             <p>
               My work sits across the whole test surface: web and mobile
-              automation with TestCafe, Appium and Selenium; API and integration
-              checks; performance with JMeter and BlazeMeter; security with
-              ZAProxy and manual audit; accessibility; and cross-browser and
-              device coverage through BrowserStack and AWS Device Farm. I wire
-              those checks into delivery with Jenkins, Concourse, TeamCity,
-              Docker, Kubernetes and AWS.
+              automation with TestCafe, Appium and Selenium; API automation with
+              Groovy, TestNG, Rest Assured and Postman; performance with JMeter
+              and BlazeMeter; security with ZAProxy and manual audit;
+              accessibility; and cross-browser and device coverage through
+              BrowserStack, AWS Device Farm and real devices. I wire those
+              checks into delivery with Jenkins, Concourse, TeamCity, Docker,
+              Kubernetes and AWS, and manage source and artefacts across GitHub,
+              GitLab, JFrog, Atlas, etWiki and Confluence.
             </p>
             <p>
-              I also hold an MBA in Technology Management from Anna University,
-              which shapes how I read delivery risk, report quality metrics and
-              lead projects beyond the test suite itself.
+              I am an ISTQB-certified tester, and I also hold an MBA in
+              Technology Management from Anna University, which shapes how I
+              read delivery risk, report quality metrics and lead projects
+              beyond the test suite itself.
             </p>
           </div>
 

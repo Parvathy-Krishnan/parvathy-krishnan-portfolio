@@ -31,8 +31,9 @@ export default function Skills() {
           </div>
           <p className="section-lede">
             Six capability areas that work together: automation, code, delivery
-            pipelines, specialised testing, device coverage and the observability
-            to understand what happened in production.
+            pipelines, specialised testing including API automation, device
+            coverage and the observability to understand what happened in
+            production.
           </p>
         </Reveal>
 

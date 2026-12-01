@@ -11,9 +11,9 @@ export default function Metrics() {
             <h2 className="section-title">A practice measured in releases.</h2>
           </div>
           <p className="section-lede">
-            Thirteen years across three organisations, five product domains and
-            two Olympic broadcasts &mdash; with quality engineering at the centre
-            of every one.
+            Thirteen years across three organisations, five product domains, a
+            team of seven and two Olympic broadcasts &mdash; with quality
+            engineering at the centre of every one.
           </p>
         </Reveal>
 

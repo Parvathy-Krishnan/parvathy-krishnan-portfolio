@@ -51,7 +51,7 @@ export const profile = {
   roleLong:
     "Lead SDET | Test Automation | Quality Engineering across web, mobile, API and performance",
   credentials: "B.E., M.B.A.",
-  certification: "ISTQB® Foundation Level (CTFL)",
+  certification: "ISTQB® Certified Tester",
   location: "Chennai, India",
   website: "https://parvathy-krishnan.github.io/parvathy-krishnan-portfolio/",
   websiteDisplay: "parvathy-krishnan.github.io/parvathy-krishnan-portfolio",
@@ -63,7 +63,7 @@ export const profile = {
 };
 
 export const about =
-  "I build the quality layer that lets product teams ship with confidence — automation, performance, security and accessibility wired into delivery, not bolted on at the end.";
+  "I lead a team of seven quality engineers and build the quality layer that lets product teams ship with confidence — automation, performance, security and accessibility wired into delivery, not bolted on at the end.";
 
 export const navLinks = [
   { id: "impact", label: "Impact" },
@@ -89,10 +89,10 @@ export const metrics = [
     note: "Lead SDET on video platform, player SDK and commerce products since Sep 2019.",
   },
   {
-    value: 5,
+    value: 7,
     suffix: "",
-    label: "Product domains",
-    note: "Video platform, commerce and payments, CRM, healthcare and knowledge management.",
+    label: "Engineers led",
+    note: "3.5+ years leading a team of seven, with mentoring, code review and inter-team collaboration.",
   },
   {
     value: 2,
@@ -113,16 +113,18 @@ export const domains = [
 export const atAGlance = [
   ["Tenure", "13+ years in quality engineering"],
   ["At Comcast", "Since Sep 2019"],
-  ["Current role", "Lead SDET"],
-  ["Certification", "ISTQB® Foundation Level (CTFL)"],
+  ["Current role", "Lead SDET (E4)"],
+  ["Team", "Leading 7 engineers"],
+  ["Certification", "ISTQB® Certified Tester"],
   ["Coverage", "Web · mobile · API · performance"],
   ["Client work", "Singapore"],
   ["Relocation", "Willing to move to the job location"],
 ];
 
 export const mandate = [
-  ["Current role", "Lead SDET, Comcast India Engineering Center"],
+  ["Current role", "Lead SDET (E4), Comcast India Engineering Center"],
   ["Practice", "Test automation · quality engineering"],
+  ["Team", "Leading 7 engineers · mentoring · inter-team collaboration"],
   ["Coverage", "Web, mobile, API, performance, security, accessibility"],
   ["Products", "Video platform · player SDK · commerce"],
   ["Client work", "On-site client delivery in Singapore"],
@@ -133,7 +135,7 @@ export const mandate = [
 
 export const experience = [
   {
-    title: "Lead Software Development Engineer in Test",
+    title: "Lead Software Development Engineer in Test (E4)",
     company: "Comcast India Engineering Center",
     dates: "Sep 2019 – Present",
     duration: "7+ years",
@@ -141,16 +143,17 @@ export const experience = [
     location: "Chennai, India",
     products: ["Video platform", "Player Development Kit", "Commerce — payment gateway"],
     intro:
-      "Lead quality engineering for products covering content broadcasting, streaming, advertising and payments.",
+      "Lead quality engineering for products covering content broadcasting, streaming, advertising and payments, and lead a team of seven engineers.",
     bullets: [
+      "Lead a team of seven engineers with 3.5+ years of mentoring, code review and inter-team collaboration across the quality practice.",
       "Lead test engineering across a video platform for content broadcasting, streaming and advertisement, the Player Development Kit and a commerce payment gateway.",
-      "Own web and mobile automation using TestCafe, Appium and Selenium, with JUnit, TestNG and Jest for test structure and Percy for visual and AI-assisted testing.",
-      "Cover functional, security, performance and accessibility testing, and support code deployment through the release pipeline.",
-      "Run performance testing with JMeter and BlazeMeter, API testing with Postman, Swagger and GraphQL Playground, and security testing with ZAProxy and manual audit.",
-      "Operate CI/CD and cloud test environments with Jenkins, Concourse, TeamCity, Rundeck, Docker, Kubernetes and AWS.",
-      "Use BrowserStack, virtual machines, AWS Device Farm and real devices for cross-browser and mobile coverage.",
+      "Own web and mobile automation using TestCafe, Appium and Selenium, structured with JUnit, TestNG and Jest and extended with Percy AI-assisted visual testing.",
+      "Build API automation with Groovy, TestNG, Rest Assured and Postman, and explore APIs through Swagger, GraphQL Playground, APIDog, Data Client and manual browser-console checks.",
+      "Cover functional, security, performance and accessibility testing — with JMeter and BlazeMeter for performance and ZAProxy plus manual audit for security — and support code deployment through the release pipeline.",
+      "Operate CI/CD and cloud test environments with Jenkins, Concourse, TeamCity, Rundeck, Docker, Kubernetes and AWS, and manage source and artefacts in GitHub, GitLab, JFrog, Atlas, etWiki and Confluence.",
+      "Use BrowserStack, virtual machines, AWS Device Farm, EC2 and real devices for cross-browser and mobile coverage.",
       "Investigate production behaviour with Charles Proxy, Splunk, Datadog, Grafana, Adobe SiteCatalyst and Google Analytics.",
-      "Work in Agile teams with JIRA, GitHub and GitLab, contributing to debugging, metrics, reporting, code review and documentation.",
+      "Work in Agile teams with JIRA, GitHub and GitLab, contributing to debugging, quality metrics, reporting, code review and documentation.",
       "Support Tokyo 2021 and Beijing 2022 Olympic broadcasting through quality engineering.",
     ],
   },
@@ -167,13 +170,13 @@ export const experience = [
       "Operator Qualification Management",
     ],
     intro:
-      "Senior quality role across knowledge-management and qualification products, including client delivery in Singapore.",
+      "Senior quality role across knowledge-management and qualification products, including client delivery in Singapore and mentoring within the team.",
     bullets: [
       "Worked at the client location in Singapore, testing knowledge management, course tracking and operator qualification systems.",
-      "Designed and executed functional, regression and integration test cases against Java-based web applications.",
-      "Built and maintained automated checks with Selenium, TestNG and JUnit, and validated data with SQL.",
-      "Tested APIs and integrations, tracked defects in JIRA and managed test artefacts through GitHub and GitLab.",
-      "Worked in Agile ceremonies, reviewed code and reported quality metrics to project stakeholders.",
+      "Built UI automation with Selenium, Appium and TestNG, and designed and executed functional, regression and integration test cases against Java-based web applications.",
+      "Tested APIs and integrations, validated data with SQL, and supported CI/CD pipeline and deployment activities.",
+      "Tracked defects in JIRA, managed test artefacts through GitHub and GitLab, and reported quality metrics to project stakeholders.",
+      "Reviewed code, mentored team members and contributed to Agile ceremonies and release readiness.",
     ],
   },
   {
@@ -191,10 +194,10 @@ export const experience = [
       "Foundation years in software testing across CRM and healthcare products for small and mid-sized enterprises.",
     bullets: [
       "Tested a customer relationship management product used by multiple SMEs, and a healthcare management system.",
-      "Wrote and executed functional, regression and cross-browser test cases against web applications.",
-      "Logged, triaged and retested defects using BugNet, Redmine and VSTS.",
-      "Validated data and reporting with SQL, and documented test cases and results for each release.",
-      "Worked within Agile delivery teams and contributed to code review and release readiness.",
+      "Built UI automation with Selenium and TestNG, and wrote and executed functional, regression and cross-browser test cases against web applications.",
+      "Developed test cases and presented demos to end users.",
+      "Logged, triaged and retested defects using BugNet, Redmine and VSTS, and validated data and reporting with SQL.",
+      "Worked within Agile delivery teams, contributing to code review, documentation and release readiness.",
     ],
   },
 ];
@@ -206,7 +209,7 @@ export const skillGroups = [
   {
     icon: "workflow",
     title: "Automation & frameworks",
-    copy: "Web and mobile test automation built to survive product change.",
+    copy: "Web, mobile and API test automation built to survive product change.",
     tags: [
       "TestCafe",
       "Appium",
@@ -215,18 +218,27 @@ export const skillGroups = [
       "TestNG",
       "Jest",
       "Percy AI testing",
+      "Rest Assured",
     ],
   },
   {
     icon: "code",
     title: "Languages & data",
     copy: "Enough code to build the checks, and enough SQL to interrogate the data behind them.",
-    tags: ["Java", "JavaScript", "SQL", "Visual Studio Code", "Eclipse"],
+    tags: [
+      "Java",
+      "JavaScript",
+      "Groovy",
+      "SQL",
+      "Visual Studio Code",
+      "Eclipse",
+      "IntelliJ",
+    ],
   },
   {
     icon: "cloud",
     title: "CI/CD, cloud & release",
-    copy: "Automation wired into delivery, running where the product runs.",
+    copy: "Automation wired into delivery, with source, artefacts and environments managed alongside the pipeline.",
     tags: [
       "Jenkins",
       "Concourse",
@@ -236,18 +248,27 @@ export const skillGroups = [
       "Kubernetes",
       "AWS",
       "Code deployment",
+      "GitHub",
+      "GitLab",
+      "JFrog",
+      "Atlas",
+      "etWiki",
+      "Confluence",
     ],
   },
   {
     icon: "gauge",
     title: "Specialised testing",
-    copy: "Beyond functional checks: performance, API, security, accessibility and visual quality.",
+    copy: "Beyond functional checks: API, performance, security, accessibility and visual quality.",
     tags: [
       "JMeter",
       "BlazeMeter",
       "Postman",
       "Swagger",
       "GraphQL Playground",
+      "APIDog",
+      "Data Client",
+      "Manual browser console",
       "ZAProxy",
       "Accessibility",
       "Manual security audit",
@@ -290,10 +311,12 @@ export const waysOfWorking = {
     "Reporting",
     "Code review",
     "Documentation",
+    "Mentoring & team leadership",
+    "Inter-team collaboration",
     "Leading projects",
   ],
   note:
-    "A quality practice is only useful when it is legible: clear metrics, reviewed code and documentation that lets the next person move faster.",
+    "A quality practice is only useful when it is legible: clear metrics, reviewed code, mentoring and documentation that lets the next person move faster.",
 };
 
 export const principles = [
@@ -332,9 +355,9 @@ export const awards = [
   },
   {
     label: "Innovation",
-    year: "",
+    year: "2019",
     title: "Ideator of the Year",
-    copy: "Awarded for creating the in-house app “Zowned”.",
+    copy: "Awarded at Comcast Labweek 2019 for creating the in-house app “Zowned”.",
   },
   {
     label: "Recognition",
@@ -359,6 +382,12 @@ export const awards = [
     year: "",
     title: "Extra Mile Recognition",
     copy: "Repeated recognition for going beyond the brief.",
+  },
+  {
+    label: "Certification",
+    year: "",
+    title: "ISTQB® Certified Tester",
+    copy: "Certified by the International Software Testing Qualifications Board.",
   },
 ];
 

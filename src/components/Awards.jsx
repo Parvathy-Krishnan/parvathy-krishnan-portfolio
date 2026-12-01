@@ -1,8 +1,8 @@
-import { Award, Medal, Sparkles, Trophy } from "lucide-react";
+import { Award, BadgeCheck, Medal, Sparkles, Trophy } from "lucide-react";
 import { awards } from "../data";
 import Reveal from "./Reveal";
 
-const icons = [Trophy, Trophy, Sparkles, Medal, Award, Award, Award];
+const icons = [Trophy, Trophy, Sparkles, Medal, Award, Award, Award, BadgeCheck];
 
 export default function Awards() {
   return (
@@ -18,7 +18,7 @@ export default function Awards() {
           <p className="section-lede">
             Recognition across broadcast-scale delivery and everyday product
             quality &mdash; from two Olympic broadcasts to a company-wide
-            innovation award.
+            innovation award, alongside ISTQB certification.
           </p>
         </Reveal>
 

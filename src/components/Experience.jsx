@@ -17,7 +17,8 @@ export default function Experience() {
           </div>
           <p className="section-lede">
             From functional testing in small product teams to leading test
-            automation for streaming, player and payment products at Comcast.
+            automation and a team of seven for streaming, player and payment
+            products at Comcast.
           </p>
         </Reveal>
 

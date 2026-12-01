@@ -57,9 +57,9 @@ PDF and DOCX:
 - `public/Parvathy_Krishnan_EU_CV_FR.pdf` / `.docx` — French EU-format CV.
 - `public/Parvathy_Krishnan_Europass_CV.pdf` / `.docx` — Europass CV.
 
-Every PDF is two pages. All formats carry the portfolio URL and a statement of
-willingness to relocate to the job location. No certifications are claimed
-beyond the German A1 currently in progress.
+Every PDF is two pages. All formats carry the portfolio URL, a statement of
+willingness to relocate to the job location, and the ISTQB® Certified Tester
+credential. The German A1 is currently in progress.
 
 Regenerate every CV file after editing `scripts/cv-content.mjs`:
 
