@@ -57,7 +57,7 @@ export const profile = {
   websiteDisplay: "parvathy-krishnan.github.io/parvathy-krishnan-portfolio",
   github: "https://github.com/Parvathy-Krishnan",
   linkedin: "https://www.linkedin.com/in/parvathykrish",
-  email: "Parvathy.ece2013@gmail.com",
+  email: "parvathyarulmuruga@gmail.com",
   phone: "+919791075101",
   phoneDisplay: "+91 97910 75101",
 };

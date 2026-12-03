@@ -24,7 +24,7 @@ export const cv = {
   role: "Lead Software Development Engineer in Test | Test Automation | Quality Engineering",
   certification: "ISTQB® Certified Tester",
   contact: [
-    ["Chennai, Tamil Nadu, India", "Parvathy.ece2013@gmail.com", "+91 97910 75101"],
+    ["Chennai, Tamil Nadu, India", "parvathyarulmuruga@gmail.com", "+91 97910 75101"],
     [
       "linkedin.com/in/parvathykrish",
       "github.com/Parvathy-Krishnan",
@@ -189,7 +189,7 @@ export const cvDe = {
   name: "PARVATHY KRISHNAN",
   role: "Lead Software Development Engineer in Test | Testautomatisierung | Qualitätsengineering",
   contact: [
-    ["Chennai, Tamil Nadu, Indien", "Parvathy.ece2013@gmail.com", "+91 97910 75101"],
+    ["Chennai, Tamil Nadu, Indien", "parvathyarulmuruga@gmail.com", "+91 97910 75101"],
     [
       "linkedin.com/in/parvathykrish",
       "github.com/Parvathy-Krishnan",
@@ -333,7 +333,7 @@ export const cvFr = {
   name: "PARVATHY KRISHNAN",
   role: "Ingénieure principale en développement logiciel de test | Automatisation des tests | Ingénierie qualité",
   contact: [
-    ["Chennai, Tamil Nadu, Inde", "Parvathy.ece2013@gmail.com", "+91 97910 75101"],
+    ["Chennai, Tamil Nadu, Inde", "parvathyarulmuruga@gmail.com", "+91 97910 75101"],
     [
       "linkedin.com/in/parvathykrish",
       "github.com/Parvathy-Krishnan",
